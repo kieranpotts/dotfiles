@@ -1,5 +1,7 @@
 # Dotfiles
 
+<!-- Agents MUST read `./AGENTS.md`. This document is primarily for humans. -->
+
 **My personal Unix dotfiles.**
 
 ## 📝 Overview
