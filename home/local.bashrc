@@ -97,18 +97,22 @@ export DOCKER_CONTEXT=default
 # which Claude Code runs (terminal, IDE, etc.).
 #CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
 
-# Suppress Ollama's terminal capability probes. Ollama vendors Charm's TUI
-# stack (bubbletea/colorprofile/termenv), which writes an OSC 11 background
-# color query (`ESC]11;?ESC\`) and a cursor position report (`ESC[6n`) before
-# its first line of output, but does not reliably drain the terminal's reply.
-# The unread reply then leaks into the scrollback as literal text, eg.
-# `^[]11;rgb:2828/2c2c/3434`. This affects every subcommand run on a TTY, not
-# just `ollama signin`. NO_COLOR does not suppress the probe; TERM=dumb does.
-# The tradeoff is losing color in `ollama list` and the spinner in `ollama run`.
-# Unlike most of this file, this is active by default: it works around an
-# upstream defect, not a personal preference. Comment it out once Ollama fixes
-# the probe. Harmless when Ollama is not installed.
-ollama() { TERM=dumb command ollama "$@"; }
+# Stop terminal escape sequences leaking into Ollama's output.
+#
+# On startup, Ollama asks the terminal for its background color (an OSC 11
+# query) but may exit without reading the reply. The terminal driver then
+# echoes the unread reply as literal text before the real output, eg.
+# `^[]11;rgb:2828/2c2c/3434^[\`.
+#
+# Setting TERM=dumb tells Ollama that the terminal has no advanced
+# capabilities, so it does not send the query. This applies to every
+# subcommand. The tradeoff is losing color in `ollama list` and the spinner
+# in `ollama run`.
+#
+# Unlike most of this file, this is active by default, because it works around
+# an upstream defect rather than expressing a personal preference. Remove it
+# once Ollama is fixed. Harmless when Ollama is not installed.
+#ollama() { TERM=dumb command ollama "$@"; }
 
 # Start Oh My Posh and load your preferred prompt theme. Errors are redirected
 # to standard error because `oh-my-posh` is an optional dependency, so we don't
