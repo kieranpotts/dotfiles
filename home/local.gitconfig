@@ -97,9 +97,11 @@
 #
 # You can also override these settings on a per-repository basis using
 # `git config --local --edit`.
+#
+# Keep within the paths of devcontainers, if using those.
 
-#[includeIf "gitdir:~/dev/github/"]
-#  path = "~/dev/github/local.gitconfig"
+#[includeIf "gitdir:~/dev/github/personal/"]
+#  path = "~/dev/github/personal/local.gitconfig"
 
 #[includeIf "gitdir:~/dev/gitlab/"]
 #  path = "~/dev/gitlab/local.gitconfig"
