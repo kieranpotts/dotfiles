@@ -94,7 +94,8 @@ export DOCKER_CONTEXT=default
 #export ANTHROPIC_SMALL_FAST_MODEL=qwen2.5-coder:3b # For fast subtasks.
 
 # Disable Claude Code's memory across all projects and all environments in
-# which Claude Code runs (terminal, IDE, etc.).
+# which Claude Code runs (terminal, IDE, etc.). Equivalent to `autoMemoryEnabled`
+# in Claude's `settings.json` file.
 #CLAUDE_CODE_DISABLE_AUTO_MEMORY=1
 
 # Stop terminal escape sequences leaking into Ollama's output.
