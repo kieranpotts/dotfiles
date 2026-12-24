@@ -66,8 +66,8 @@ build — see <https://github.com/kieranpotts/docker-devcontainer>.
 The following technical standards (TS) govern this project. Fetch and ingest
 the relevant standards as-and-when required for the task at hand.
 
-- [**TS-9: Version Control**](https://kieranpotts.com/standards/009)
-- [**TS-11: Versioning**](https://kieranpotts.com/standards/011)
-- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025)
-- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031)
-- [**TS-32: Bash**](https://kieranpotts.com/standards/032)
+- [**TS-9: Version Control**](https://kieranpotts.com/standards/009/AGENTS.md)
+- [**TS-11: Versioning**](https://kieranpotts.com/standards/011/AGENTS.md)
+- [**TS-25: Technical Documentation**](https://kieranpotts.com/standards/025/AGENTS.md)
+- [**TS-31: Unix Shells and POSIX Standards**](https://kieranpotts.com/standards/031/AGENTS.md)
+- [**TS-32: Bash**](https://kieranpotts.com/standards/032/AGENTS.md)
