@@ -61,6 +61,9 @@ build — see <https://github.com/kieranpotts/docker-devcontainer>.
 - SHOULD update `docs/` alongside any change to installed behavior, since
   `docs/` is the only place installation/configuration/usage is documented.
 
+- Agents SHOULD use `tmp/` at the repository root as their scratchpad. Create
+  the directory as needed. Git ignores its contents.
+
 ## References
 
 The following technical standards (TS) govern this project. Fetch and ingest

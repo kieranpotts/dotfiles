@@ -14,3 +14,6 @@
 # home directory, not here, so this pattern should never match anything. It is
 # a backstop against a credential being pasted into this repository by mistake.
 *.secrets
+
+# Temporary files.
+tmp/*
