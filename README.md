@@ -49,9 +49,9 @@ virtual machine like WSL.
 
 On Debian systems, my [bootstrap](https://github.com/kieranpotts/bootstrap)
 scripts can be used to install all dependencies, so automating the following
-steps. For Git Bash on Windows, my [devtools](https://github.com/kieranpotts/devtools)
-bundles most of the required programs, but some of the below steps still need
-to be done manually.
+steps. For Git Bash on Windows, my
+[devtools](https://github.com/kieranpotts/devtools) bundles most of the required
+programs, but some of the below steps still need to be done manually.
 
 ### REQUIRED programs
 
@@ -88,7 +88,8 @@ sudo apt-get update
 sudo apt-get install libz-dev libssl-dev libcurl4-gnutls-dev libexpat1-dev gettext cmake gcc
 ```
 
-Extract the source files for the Git package, then navigate to the extracted directory.
+Extract the source files for the Git package, then navigate to the extracted
+directory.
 
 ```sh
 tar -zxf v2.35.0.tar.gz
@@ -114,9 +115,10 @@ extension that removes large files from Git repositories, storing them
 elsewhere and cross-referencing the files from the Git repositories
 using pointers.
 
-Git LFS is included in the distribution of [Git for Windows](https://gitforwindows.org/),
-while [packages are available](https://github.com/git-lfs/git-lfs/blob/main/INSTALLING.md)
- for popular Linux distributions.
+Git LFS is included in the distribution of
+[Git for Windows](https://gitforwindows.org/), while
+[packages are available](https://github.com/git-lfs/git-lfs/blob/main/INSTALLING.md)
+for popular Linux distributions.
 
 Once installed, run the following command to set up Git LFS globally in your
 local Git instance:
@@ -266,9 +268,9 @@ Reference secrets from `~/local.bashrc` by variable name only, never by value.
 If you already had files like `.profile` or `.gitconfig` in your user directory,
 the `./run/install` script will have created backups of these files before
 replacing them. The backup files will be named with the "backup" prefix. For
-example, your existing `~/.bashrc` file will have been renamed `~/backup.bashrc`.
-You may need to manually copy-and-paste existing configurations from the old
-"backup" files to the new "local" files.
+example, your existing `~/.bashrc` file will have been renamed
+`~/backup.bashrc`. You may need to manually copy-and-paste existing
+configurations from the old "backup" files to the new "local" files.
 
 ### Git configuration
 
@@ -533,12 +535,13 @@ git commit --allow-empty -m "test signed commit"
 > On the next GPG command, it will take a few seconds for the agent to startup,
 > and then you will be prompted for your passphrase again.
 >
-> You can use Kleopatra to manage your GPG configuration. For example, to
-> adjust the period of time that your key passphrases are "remembered" for,
-> go to **Settings > Configure Kleopatra > GnuPG System > Private Keys**. Locate
-> the **Expire cached PINS after N seconds** and **Set maximum PIN cache lifetime to N seconds**
-> settings, and adjust their values to your desired duration (in seconds).
-> For instance, 86400 seconds is equivalent to one day.
+> You can use Kleopatra to manage your GPG configuration. For example, to adjust
+> the period of time that your key passphrases are "remembered" for, go to
+> **Settings > Configure Kleopatra > GnuPG System > Private Keys**. Locate the
+> **Expire cached PINS after N seconds** and
+> **Set maximum PIN cache lifetime to N seconds** settings, and adjust their
+> values to your desired duration (in seconds). For instance, 86400 seconds is
+> equivalent to one day.
 
 It is RECOMMENDED to start the GPG agent automatically when you log in to
 Windows, otherwise the pinentry dialog may not appear when you first try to
@@ -652,23 +655,27 @@ otherwise noted.
 
 - `gotest` → `go test $(go list ./... \| grep -v /vendor/)`
 
-- `gocover` → `go test -coverprofile=coverage.out && go tool cover -html=coverage.out`
+- `gocover` →
+  `go test -coverprofile=coverage.out && go tool cover -html=coverage.out`
 
 - `golint` → `golint $(go list ./... \| grep -v /vendor/)`
 
 #### Editors
 
-- `vi` → `nvim` — Map `vi` to Neovim. The original `vi` is still available as `\vi`.
+- `vi` → `nvim` — Map `vi` to Neovim. The original `vi` is still available as
+  `\vi`.
 
-- `vim` → `nvim` — Map `vim` to Neovim. The original `vim` is still available as `\vim`.
+- `vim` → `nvim` — Map `vim` to Neovim. The original `vim` is still available as
+  `\vim`.
 
 #### HTTP / network
 
 - `sniff` → `sudo ngrep -d 'en1' -t '^(GET\|POST) ' 'tcp and port 80'` —
   Capture HTTP requests on the `en1` interface.
 
-- `httpdump` → `sudo tcpdump -i en1 -n -s 0 -w - \| grep -a -o -E "Host: .*\|GET /.*"` —
-  Dump HTTP traffic on the `en1` interface.
+- `httpdump` →
+  `sudo tcpdump -i en1 -n -s 0 -w - \| grep -a -o -E "Host: .*\|GET /.*"` — Dump
+  HTTP traffic on the `en1` interface.
 
 - `show80` → `sudo lsof -iTCP -sTCP:LISTEN -Pnl \| grep :80` —
   Show what is listening on port 80.
@@ -701,7 +708,8 @@ The following shell functions are enabled.
 
 The `.gitconfig` file modifies Git's default behavior in the following ways:
 
-- `git merge` always records explicit merge commits (ie. `--no-ff` is the default).
+- `git merge` always records explicit merge commits (ie. `--no-ff` is the
+  default).
 
 - `git log` uses a custom one-line default format (`format.pretty`) showing
   the abbreviated hash, ref decorations, subject, ISO date, and author. Pass

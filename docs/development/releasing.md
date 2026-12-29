@@ -1,8 +1,9 @@
 # Releasing
 
 Releases are tagged in Git. The dotfiles' version numbers are now used to pin
-builds of my [devcontainer](https://hub.docker.com/r/kieranpotts/docker-devcontainer)
-to a specific point in this repository's history.
+builds of my
+[devcontainer](https://hub.docker.com/r/kieranpotts/docker-devcontainer) to a
+specific point in this repository's history.
 
 Update the changelog, and commit it:
 
