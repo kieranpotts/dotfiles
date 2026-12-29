@@ -27,8 +27,9 @@ build — see <https://github.com/kieranpotts/docker-devcontainer>.
 - [**`dist/`**](./dist/) — "Global" dotfiles, symlinked as-is into the user's
   home directory. Not intended to be edited by the installed user.
 
-- [**`home/`**](./home/) — "Local" templates — eg. `local.bashrc`, `local.gitignore` —
-  copied into the home directory on first install and safe to edit thereafter.
+- [**`home/`**](./home/) — "Local" templates — eg. `local.bashrc`,
+  `local.gitignore` — copied into the home directory on first install and safe
+  to edit thereafter.
 
 - [**`run/install`**](./run/install) — The installer. Idempotent — safe to
   re-run after every `git pull`.
@@ -49,6 +50,9 @@ build — see <https://github.com/kieranpotts/docker-devcontainer>.
 - **`make version`** — Tag a release point. Interactive. Moves the
   `CHANGELOG.md` "Unreleased" entries under the new version, commits, and
   creates an annotated tag, without pushing.
+
+- **`make format`** — Format the Markdown files, in place. To format only some
+  files, run `./run/format <file>...` directly.
 
 ## Rules
 

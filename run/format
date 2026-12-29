@@ -1,0 +1,37 @@
+#!/usr/bin/env bash
+
+#
+# Formats the Markdown files, in place.
+#
+# Usage:
+#   run/format [<file>...]
+#
+# With no arguments, format every Markdown file that Git tracks. File paths are
+# relative to the project root. This runs the `rumdl-fmt` pre-commit hook. The
+# rules are in `.rumdl.toml`.
+#
+
+# Exit immediately on error (-e), treat unset variables as errors (-u), and
+# propagate failures through pipelines (-o pipefail).
+set -euo pipefail
+
+# Resolve the project root (parent of the run/ directory) and change into it.
+# This ensures the script behaves the same regardless of where it's invoked
+# from.
+cd "$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/.."
+
+if ! command -v pre-commit >/dev/null 2>&1; then
+  echo "run/format: install pre-commit first: pipx install pre-commit" >&2
+  exit 1
+fi
+
+if (( $# > 0 )); then
+  scope=(--files "$@")
+else
+  scope=(--all-files)
+fi
+
+# The hook reports a failure if it changes a file. Format quietly first, then run
+# it again to report the result. Only a real problem fails the second run.
+pre-commit run rumdl-fmt "${scope[@]}" >/dev/null 2>&1 || true
+pre-commit run rumdl-fmt "${scope[@]}"
