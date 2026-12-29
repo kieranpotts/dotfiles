@@ -1,0 +1,62 @@
+#
+# Markdown formatting rules, applied by the `rumdl-fmt` pre-commit hook.
+#
+# The configuration follows TS-27: Markdown
+# (https://kieranpotts.com/standards/027).
+#
+# See https://github.com/rvben/rumdl
+#
+# Format all files:
+#   pre-commit run rumdl-fmt --all-files
+#
+
+[global]
+# Fix layout only. Leave out rules that need a judgment to resolve.
+enable = [
+  "MD004", # Bullet style.
+  "MD009", # Trailing spaces.
+  "MD010", # Hard tabs.
+  "MD012", # Consecutive blank lines.
+  "MD013", # Line length.
+  "MD022", # Blank lines around headings.
+  "MD030", # Spaces after list markers.
+  "MD031", # Blank lines around fenced code blocks.
+  "MD047", # Single newline at the end of the file.
+  "MD049", # Italics style.
+  "MD050", # Bold style.
+]
+
+# Skip third-party files, and GitHub templates. GitHub renders every newline in
+# an issue or pull request as a line break, so templates can't be hard-wrapped.
+exclude = [
+  "**/node_modules/**",
+  "vendor/*/**",
+  "**/LICENSE*.md",
+  "**/license*.md",
+  ".github/ISSUE_TEMPLATE/**",
+  ".github/PULL_REQUEST_TEMPLATE.md",
+]
+
+[MD004]
+style = "dash"
+
+# Wrap prose at 80 columns, never inside a link, emphasis, or code span.
+[MD013]
+line-length = 80
+reflow = true
+code-blocks = false
+tables = false
+headings = false
+
+# Put one space after a bullet, and two after a number.
+[MD030]
+ul-single = 1
+ul-multi = 1
+ol-single = 2
+ol-multi = 2
+
+[MD049]
+style = "underscore"
+
+[MD050]
+style = "asterisk"

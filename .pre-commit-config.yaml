@@ -28,3 +28,10 @@ repos:
       - id: no-commit-to-branch
         args: [--pattern, '^(.+/)?(test|ready|release)$']
         stages: [pre-commit]
+
+  # Format Markdown files in place. The rules are in `.rumdl.toml`.
+  - repo: https://github.com/rvben/rumdl-pre-commit
+    rev: v0.4.4
+    hooks:
+      - id: rumdl-fmt
+        stages: [pre-commit]
