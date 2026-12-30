@@ -93,6 +93,13 @@ export DOCKER_CONTEXT=default
 #export ANTHROPIC_MODEL=qwen3-coder:30b
 #export ANTHROPIC_SMALL_FAST_MODEL=qwen2.5-coder:3b # For fast subtasks.
 
+# Use either of these environment variables for running evals on skills.
+# The first requires prepaid usage credits — generate it from your account
+# settings in https://claude.ai/. The second uses subscription credits — use
+# `claude setup-token` to generate a new token; it lasts a year.
+##export EVAL_ANTHROPIC_API_KEY=...
+##export EVAL_CLAUDE_CODE_OAUTH_TOKEN=...
+
 # Disable Claude Code's memory across all projects and all environments in
 # which Claude Code runs (terminal, IDE, etc.). Equivalent to `autoMemoryEnabled`
 # in Claude's `settings.json` file.
