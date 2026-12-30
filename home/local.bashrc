@@ -82,17 +82,6 @@
 #
 # source ~/.prompt-themes/git-prompt-simple.bash
 
-# Inshellisense ----------------------------------------------------------------
-
-# Inshellisense autostart on Bash start. Guarded on `$TMUX` being unset, so
-# inshellisense only initializes in a top-level terminal, never inside a tmux
-# pane - nesting inshellisense's pseudo-terminal inside tmux corrupts pane
-# rendering.
-#
-# if [ -z "${TMUX}" ]; then
-#   [ -f ~/.local/share/inshellisense/init/bash/init.sh ] && . ~/.local/share/inshellisense/init/bash/init.sh
-# fi
-
 # GnuPG ------------------------------------------------------------------------
 
 # Set the TTY to use for GnuPG, required for inputting key passphrases. Test
@@ -228,3 +217,20 @@
 #
 # cd /c/dev # Git Bash
 # cd ~/dev
+
+# Inshellisense ----------------------------------------------------------------
+
+# Inshellisense autostart on Bash start. Guarded on `$TMUX` being unset, so
+# inshellisense only initializes in a top-level terminal, never inside a tmux
+# pane - nesting inshellisense's pseudo-terminal inside tmux corrupts pane
+# rendering.
+#
+# This block MUST stay at the very end of this file. The init script runs the
+# `is` command, so it needs `PATH` to be fully set up first, including the Node
+# version manager's `bin` directory. It then exits the outer shell when `is`
+# returns, so nothing below this block would run in that shell. If `is` is not
+# found, the shell closes immediately.
+#
+# if [ -z "${TMUX}" ]; then
+#   [ -f ~/.local/share/inshellisense/init/bash/init.sh ] && . ~/.local/share/inshellisense/init/bash/init.sh
+# fi
