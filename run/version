@@ -73,7 +73,7 @@ if git rev-parse -q --verify "refs/tags/${tag}" >/dev/null; then
 fi
 
 # 3. Locate the [Unreleased] section and the entries it holds.
-unreleased_line="$(grep -n '^## \[Unreleased\]$' "${changelog}" | head -1 | cut -d: -f1)"
+unreleased_line="$(grep -n '^## \[Unreleased\]$' "${changelog}" | head -1 | cut -d: -f1 || true)"
 if [[ -z "${unreleased_line}" ]]; then
   echo "No '## [Unreleased]' section found in ${changelog}." >&2
   exit 1
@@ -120,11 +120,17 @@ tmp_files+=("${tmp}")
   echo "## [${version}] - ${date}"
   echo ""
   printf '%s\n' "${body}"
-  echo ""
-  sed -n "${next_line},\$p" "${changelog}"
+  # Omit the separator when no older version follows, so the file doesn't end
+  # with a blank line. Markdown formatting hooks may reject that, which would
+  # stop the commit.
+  if (( next_line <= total_lines )); then
+    echo ""
+    sed -n "${next_line},\$p" "${changelog}"
+  fi
 } > "${tmp}"
 
-mv "${tmp}" "${changelog}"
+# Write through the existing file to keep its permissions.
+cat "${tmp}" > "${changelog}"
 
 # 5. Commit the changelog change.
 git add "${changelog}"
