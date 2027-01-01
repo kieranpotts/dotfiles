@@ -171,7 +171,7 @@
 # Configure the `command-gate` extension for the Pi coding agent, which checks
 # the commands that Pi runs. Restart Pi after changing these variables.
 #
-# https://github.com/kieranpotts/pi
+# https://github.com/kieranpotts/harness
 
 # Extra programs that Pi can run without asking, in addition to the extension's
 # fixed list (`ls`, `cat`, `grep`, etc.). Only the program name is checked, not
