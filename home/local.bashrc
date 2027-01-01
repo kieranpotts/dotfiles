@@ -166,6 +166,34 @@
 #
 # ollama() { TERM=dumb command ollama "$@"; }
 
+# Pi extensions ----------------------------------------------------------------
+
+# Configure the `command-gate` extension for the Pi coding agent, which checks
+# the commands that Pi runs. Restart Pi after changing these variables.
+#
+# https://github.com/kieranpotts/pi
+
+# Extra programs that Pi can run without asking, in addition to the extension's
+# fixed list (`ls`, `cat`, `grep`, etc.). Only the program name is checked, not
+# its arguments, so limit this to programs that are mainly used for reading.
+#
+# export KP_PI_COMMAND_GATE_ALLOWLIST="cmp,comm,date,df,du,git,jq,nl,make,readlink,realpath,rg"
+
+# Paths that commands can't refer to, even with approval. These hold keys and
+# credentials. This isn't a sandbox — it checks only the paths named in a command,
+# so a recursive search of a parent directory can still read them.
+#
+# KP_PI_COMMAND_GATE_FENCE="${HOME}/.ssh,${HOME}/.gnupg,${HOME}/local.secrets"
+# KP_PI_COMMAND_GATE_FENCE+=",${HOME}/.aws,${HOME}/.azure,${HOME}/.config/gcloud"
+# KP_PI_COMMAND_GATE_FENCE+=",${HOME}/.kube,${HOME}/.docker,${HOME}/.config/gh"
+# KP_PI_COMMAND_GATE_FENCE+=",${HOME}/.pi/agent/auth.json"
+# export KP_PI_COMMAND_GATE_FENCE
+
+# Directory to run all commands in. Best left unset, so that commands run in the
+# directory of the current Pi session.
+#
+# export KP_PI_COMMAND_GATE_CWD="${HOME}/dev"
+
 # Add binaries to path ---------------------------------------------------------
 
 # Load `gitex` Git extensions, if installed.

@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+- Add a "Pi extensions" section to `local.bashrc`, with suggested settings for
+  the `command-gate` extension. Commented out by default.
+
 ## [1.3.0] - 2026-10-28
 
 - Source `~/local.secrets`, if present, from `local.bashrc`, so credentials no
